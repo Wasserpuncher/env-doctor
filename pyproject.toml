@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "env-doctor"
+version = "0.1.0"
+authors = [
+  { name="Wasserpuncher & Gemini", email="Kaipfister00@gmail.com" },
+]
+description = "A CLI tool to diagnose the health of a development environment."
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.scripts]
+env-doctor = "env_doctor.main:app"
