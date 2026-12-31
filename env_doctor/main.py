@@ -36,9 +36,9 @@ def main_callback(
     console.print("[bold green]🩺 Running Environment Doctor...[/]")
     
     config = load_config(config_file)
-    if not config:
-        console.print("[yellow]Warning:[/] Config file is empty. Nothing to check.")
-        raise typer.Exit()
+    if not isinstance(config, dict) or not config:
+        console.print("[bold red]Error:[/] Config must be a non-empty mapping.")
+        raise typer.Exit(code=1)
 
     # --- Result Table ---
     results_table = Table(title="[bold]Environment Health Check Report[/]")
@@ -93,6 +93,10 @@ def main_callback(
         for label, success, detail in results:
             results_table.add_row(f"Connection: [bold]{label}[/]", detail, "✅" if success else "❌")
             if not success: overall_success = False
+
+    if not results_table.row_count:
+        console.print("[bold red]Error:[/] No checks ran.")
+        raise typer.Exit(code=1)
 
     console.print(results_table)
 
